@@ -47,3 +47,6 @@ private/
 *.log
 reports/
 scan-results/
+
+# Temporary test files
+pytest_tmp/
