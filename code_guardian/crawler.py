@@ -3,6 +3,7 @@ from pathlib import Path
 
 DEFAULT_EXCLUDED_DIRS = {
     ".git",
+    ".agents",
     ".venv",
     "venv",
     "env",

@@ -97,3 +97,19 @@ def test_crawler_raises_error_for_file_instead_of_directory(
 
     with pytest.raises(ValueError):
         crawler.find_files(file_path)
+
+
+def test_crawler_ignores_agents_directory(tmp_path: Path) -> None:
+    project_dir = tmp_path / "project"
+    project_dir.mkdir()
+
+    agents_dir = project_dir / ".agents"
+    agents_dir.mkdir()
+
+    agent_file = agents_dir / "example.py"
+    agent_file.write_text('password = "fake_password_for_test"', encoding="utf-8")
+
+    crawler = Crawler()
+    files = crawler.find_files(project_dir)
+
+    assert agent_file not in files
