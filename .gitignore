@@ -14,6 +14,9 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
+# Temporary test files
+pytest_tmp/
+
 # Virtual environments
 .venv/
 venv/
@@ -47,6 +50,3 @@ private/
 *.log
 reports/
 scan-results/
-
-# Temporary test files
-pytest_tmp/
